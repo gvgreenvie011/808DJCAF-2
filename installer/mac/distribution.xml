@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>M08</title>
+    <organization>com.greenview</organization>
+    <background file="background.png" alignment="bottomleft" scaling="none"/>
+    <background-darkAqua file="background-dark.png" alignment="bottomleft" scaling="none"/>
+    <welcome file="welcome.html" mime-type="text/html"/>
+    <conclusion file="conclusion.html" mime-type="text/html"/>
+    <options customize="allow" require-scripts="false" hostArchitectures="x86_64,arm64"/>
+    <domains enable_anywhere="false" enable_currentUserHome="false" enable_localSystem="true"/>
+    <choices-outline>
+        <line choice="au"/>
+        <line choice="vst3"/>
+        <line choice="app"/>
+    </choices-outline>
+    <choice id="au" title="Audio Unit (AU)" description="Logic Pro, GarageBand, MainStage">
+        <pkg-ref id="com.greenview.m08.au"/>
+    </choice>
+    <choice id="vst3" title="VST3" description="Ableton Live, FL Studio, Reaper, Studio One, Cubase">
+        <pkg-ref id="com.greenview.m08.vst3"/>
+    </choice>
+    <choice id="app" title="Aplicativo standalone" description="Use o M08 sem DAW">
+        <pkg-ref id="com.greenview.m08.app"/>
+    </choice>
+    <pkg-ref id="com.greenview.m08.au" version="__VERSION__" onConclusion="none">au.pkg</pkg-ref>
+    <pkg-ref id="com.greenview.m08.vst3" version="__VERSION__" onConclusion="none">vst3.pkg</pkg-ref>
+    <pkg-ref id="com.greenview.m08.app" version="__VERSION__" onConclusion="none">app.pkg</pkg-ref>
+</installer-gui-script>
