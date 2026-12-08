@@ -21,7 +21,7 @@ jobs:
           echo "VERSION=$V" >> $GITHUB_ENV
       - name: Compilar
         run: |
-                    cmake -S . -B build -A x64
+          cmake -S . -B build -A x64
           cmake --build build --config Release --target M08_VST3 M08_Standalone --parallel
       - name: Instalador (.exe)
         shell: pwsh
